@@ -15,6 +15,16 @@
     "DiscussionForumUrl": "https://our.umbraco.com/packages/backoffice-extensions/usupport/usupport-support/",
     "DocumentationUrl": "https://Lantzify.github.io/uSupport-documentation/",
     "IssueTrackerUrl": "https://github.com/Lantzify/uSupport/issues",
+    "RelatedPackages": [
+        {
+            "PackageId": "uSupport.uSync",
+            "Description": "uSync serializers for uSupport."
+        },
+        {
+            "PackageId": "uSupport.Automate",
+            "Description": "Connects uSupport to Umbraco Automate. Adds triggers for when tickets are created, updated, change status, get resolved, get a comment or are deleted, and actions to create tickets, add comments, change a ticket's status and look up a ticket. Build automations around your support tickets right in the backoffice, without writing code."
+        }
+    ],
     "Screenshots": [
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/dashboard.PNG",

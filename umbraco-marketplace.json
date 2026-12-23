@@ -28,15 +28,15 @@
     "Screenshots": [
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/dashboard.PNG",
-            "Caption": "Custom dashboard"
+            "Caption": "Dashboard"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/ticketDetails.PNG",
-            "Caption": "Creating a new ticket"
+            "Caption": "Create ticket"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/editTicket.PNG",
-            "Caption": "Managing ticket"
+            "Caption": "Edit ticket"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/ticket-history.png",
@@ -44,15 +44,15 @@
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/ticketTypes.PNG",
-            "Caption": "Default ticket types"
+            "Caption": "Ticket types"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/ticketStatus.PNG",
-            "Caption": "Default ticket statuses"
+            "Caption": "Ticket statuses"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/settings.PNG",
-            "Caption": "Overview over the current settings"
+            "Caption": "Settings"
         },
         {
             "ImageUrl": "https://raw.githubusercontent.com/Lantzify/uSupport/main/assets/email-template.png",

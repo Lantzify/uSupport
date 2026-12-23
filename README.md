@@ -21,6 +21,7 @@ Say goodbye to the days of digging through countless old emails in search of vit
 * Comment on tickets
 * Email notifications
 * Ticketing dashboard
+* English and Japanese translations
 
 ## Useful links
 - [Documentation](https://lantzify.github.io/uSupport-documentation/)
@@ -28,13 +29,9 @@ Say goodbye to the days of digging through countless old emails in search of vit
 - [uSync](https://github.com/Lantzify/uSupport-uSync)
 - [Email Templates](https://github.com/Lantzify/uSupport/raw/refs/heads/main/assets/email-templates.zip)
 
-## Issues
-
-If you find any issues with the package feel free to raise a issue!
-
 ## Screenshots
 ![Dashboard](assets/dashboard.PNG "Dashboard")
-![Ticket details](assets/ticketDetails.PNG "Ticket details")
+![Create ticket](assets/ticketDetails.PNG "Create ticket")
 ![Edit ticket](assets/editTicket.PNG "Edit ticket")
 ![Ticket history](assets/ticket-history.png "Ticket history")
 ![Ticket types](assets/ticketTypes.PNG "Ticket types")

@@ -10,6 +10,7 @@ Say goodbye to the days of digging through countless old emails in search of vit
 * Comment on tickets
 * Email notifications
 * Ticketing dashboard
+* English and Japanese translations
 
 ## Useful links
 - [Documentation](https://lantzify.github.io/uSupport-documentation/)

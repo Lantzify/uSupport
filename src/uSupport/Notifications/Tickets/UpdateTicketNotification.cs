@@ -3,12 +3,12 @@ using Umbraco.Cms.Core.Notifications;
 
 namespace uSupport.Notifications
 {
-    public class UpdateTicketNotification : INotification
-    {
-        public uSupportTicket Ticket { get; }
-        public UpdateTicketNotification(uSupportTicket ticket)
-        {
-            Ticket = ticket;
-        }
-    }
+	public class UpdateTicketNotification : INotification
+	{
+		public uSupportTicket Ticket { get; }
+		public UpdateTicketNotification(uSupportTicket ticket)
+		{
+			Ticket = ticket;
+		}
+	}
 }

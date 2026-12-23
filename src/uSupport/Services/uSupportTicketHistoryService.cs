@@ -39,7 +39,7 @@ namespace uSupport.Services
 				{
 					item.User = _userHelper.GetUser(item.UserId);
 
-					if(!string.IsNullOrWhiteSpace(item.ChangesJson))
+					if (!string.IsNullOrWhiteSpace(item.ChangesJson))
 						item.Changes = JsonSerializer.Deserialize<IEnumerable<uSupportChange>>(item.ChangesJson);
 				}
 

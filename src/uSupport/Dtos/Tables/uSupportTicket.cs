@@ -5,18 +5,18 @@ namespace uSupport.Dtos.Tables
 {
 	public class uSupportTicket
 	{
-        public Guid Id { get; set; }
+		public Guid Id { get; set; }
 		public string Title { get; set; }
 		public string Summary { get; set; }
 		public Guid TypeId { get; set; }
 		public uSupportTicketType? Type { get; set; }
 		public Guid StatusId { get; set; }
-		public uSupportTicketStatus? Status{ get; set; }
+		public uSupportTicketStatus? Status { get; set; }
 		public int AuthorId { get; set; }
 
 		[ResultColumn]
 		public uSupportUser? Author { get; set; }
-        public DateTime Submitted { get; set; }
+		public DateTime Submitted { get; set; }
 		public DateTime? Resolved { get; set; }
 		public string? LastUpdatedBy { get; set; }
 		public DateTime? LastUpdated { get; set; }

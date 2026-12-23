@@ -32,7 +32,7 @@ namespace uSupport.Migrations.Updates._2._3._0
 			foreach (var comment in allComments)
 			{
 				if (ticketIds.Contains(comment.TicketId))
-					continue; 
+					continue;
 
 				if (deletedTicketIds.Contains(comment.TicketId))
 				{

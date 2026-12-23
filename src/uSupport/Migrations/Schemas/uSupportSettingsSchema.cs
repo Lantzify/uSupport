@@ -30,7 +30,7 @@ namespace uSupport.Migrations.Schemas
 
 		[Column("EmailTemplateNewTicketPath")]
 		public string EmailTemplateNewTicketPath { get; set; } = "/Views/Partials/uSupport/Emails/NewTicketEmail.cshtml";
-		
+
 		[Column("EmailTemplateUpdateTicketPath")]
 		public string EmailTemplateUpdateTicketPath { get; set; } = "/Views/Partials/uSupport/Emails/UpdateTicketEmail.cshtml";
 	}

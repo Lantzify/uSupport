@@ -74,4 +74,4 @@ Classes in `Notifications/` (Tickets, TicketTypes, TicketStatuses, Comments) are
 
 ## Tests
 
-`src/uSupport.Tests` (NUnit 3). Only database-free logic is covered: token replacement, sort whitelist, picker migration conversion, migration state keys, hiding internal comments in history. Put new pure logic where it can be tested the same way; behaviour through the UI is covered by `src/uSupport.E2E`.
+`src/uSupport.Tests` (NUnit 3). Only database-free logic is covered: token replacement, sort whitelist, picker migration conversion, migration state keys, hiding internal comments in history, and the controller rules (base class, declared responses, section access on mutations). Put new pure logic where it can be tested the same way; behaviour through the UI is covered by `src/uSupport.E2E`.

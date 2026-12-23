@@ -33,6 +33,9 @@ jobs:
         run: npm run build
         working-directory: src/uSupport/Client
 
+      - name: Run unit tests
+        run: dotnet test src/uSupport.Tests
+
       # Site runs on https://localhost:44318, Kestrel needs a dev cert (untrusted is fine, tests ignore HTTPS errors)
       - name: Create HTTPS dev certificate
         run: dotnet dev-certs https

@@ -47,7 +47,7 @@ Demo site logins (unattended install, local only): admin `admin@admin.com` / `pa
 ## Branches and releases
 
 - `v17/dev` is where work happens; PRs go to `v17/main`. `main` follows the latest major. `v13/main` is the legacy line.
-- E2E runs on PRs to `v*/main`. Claude code review runs on PRs.
+- Unit tests and E2E run on PRs to `v*/main`. Claude code review runs on PRs.
 - Publishing a GitHub release runs `.github/workflows/main.yml`: builds the client, runs unit tests, packs with the release tag as version, pushes to NuGet.
 - When bumping the version, update all of: `src/uSupport/uSupport.csproj` `<Version>`, `src/package.json`, `src/uSupport/Client/package.json`, `src/uSupport/Client/public/umbraco-package.json`.
 

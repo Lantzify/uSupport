@@ -6,7 +6,7 @@ namespace uSupport.Migrations.Create
 {
 	public class uSupportTicketTypeTable : uSupportMigrationBase
 	{
-		public uSupportTicketTypeTable (IMigrationContext context) : base(context)
+		public uSupportTicketTypeTable(IMigrationContext context) : base(context)
 		{ }
 
 		protected override void DoMigrate()
@@ -15,10 +15,11 @@ namespace uSupport.Migrations.Create
 			// Umbraco puts these values into the SQL unescaped, so apostrophes are doubled.
 			// 1046 is Umbraco's built-in Content Picker; AddDataTypeKeyToTicketTypes turns it into the data type key.
 			Insert.IntoTable(TicketTypeTableAlias)
-				.Row(new {
+				.Row(new
+				{
 					Id = PageErrorTicketTypeGuid,
 					Alias = "pageError",
-					Name = "Page error",				
+					Name = "Page error",
 					Color = "color-indigo",
 					Icon = "icon-layout",
 					Description = "A page isn''t working",
@@ -28,18 +29,20 @@ namespace uSupport.Migrations.Create
 					PropertyView = "contentpicker",
 					Order = 1
 
-				}).Row(new {
+				}).Row(new
+				{
 					Id = SystemErrorTicketTypeGuid,
 					Alias = "systemError",
-					Name = "System error",					
+					Name = "System error",
 					Color = "color-orange",
 					Icon = "icon-server",
 					Description = "Umbraco isn''t working",
 					Order = 2
-				}).Row(new {
+				}).Row(new
+				{
 					Id = GeneralQuestionTicketTypeGuid,
 					Alias = "generalQuestion",
-					Name = "General question",					
+					Name = "General question",
 					Color = "color-blue",
 					Icon = "icon-help-alt",
 					Description = "A general question",

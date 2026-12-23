@@ -31,7 +31,7 @@ namespace uSupport.Services
 		private readonly ITempDataProvider _tempDataProvider;
 		private readonly IOptions<GlobalSettings> _globalSettings;
 		private readonly IHttpContextAccessor _httpContextAccessor;
-		
+
 		public uSupportSettingsService(ILogger<IuSupportTicketService> logger,
 			IEmailSender emailSender,
 			IScopeProvider scopeProvider,
@@ -77,18 +77,18 @@ namespace uSupport.Services
 			var sent = false;
 			try
 			{
-                var smtpSettings = _globalSettings.Value.Smtp;
+				var smtpSettings = _globalSettings.Value.Smtp;
 
-                if (string.IsNullOrEmpty(smtpSettings?.From))
-                    throw new Exception("Failed to send email. Smtp from is not set in appsettings.");
+				if (string.IsNullOrEmpty(smtpSettings?.From))
+					throw new Exception("Failed to send email. Smtp from is not set in appsettings.");
 
-                // Umbraco only logs this at debug level and returns as if the email was sent
-                if (!_emailSender.CanSendRequiredEmail())
-                    throw new Exception("Failed to send email. No smtp host or pickup directory is set in appsettings.");
+				// Umbraco only logs this at debug level and returns as if the email was sent
+				if (!_emailSender.CanSendRequiredEmail())
+					throw new Exception("Failed to send email. No smtp host or pickup directory is set in appsettings.");
 
-                // "None" was the default address in appsettings before 2.4.0; the upgrade copied it to the settings table
-                if (string.IsNullOrEmpty(toAddress) || toAddress == "None")
-                    throw new Exception("Failed to send email. TicketUpdateEmail is not set in uSupport settings.");
+				// "None" was the default address in appsettings before 2.4.0; the upgrade copied it to the settings table
+				if (string.IsNullOrEmpty(toAddress) || toAddress == "None")
+					throw new Exception("Failed to send email. TicketUpdateEmail is not set in uSupport settings.");
 
 				EmailMessage message;
 				var emailBody = await RenderEmailTemplateAsync(templateViewPath, model);
@@ -127,30 +127,30 @@ namespace uSupport.Services
 
 				if (model is uSupportTicket sentTicket)
 					_eventAggregator.Publish(new EmailSentNotification(sentTicket.Id, toAddress, subject, templateViewPath));
-            }
+			}
 			catch (Exception ex)
 			{
-                _logger.LogError(ex, sent ? "Email was sent, but handling it afterwards failed" : "Failed to send email");
-            }
+				_logger.LogError(ex, sent ? "Email was sent, but handling it afterwards failed" : "Failed to send email");
+			}
 
 			return sent;
 		}
 
 		public async Task<string> RenderEmailTemplateAsync(string templateViewPath, object model)
 		{
-            if (string.IsNullOrEmpty(templateViewPath))
-                throw new Exception("Failed to find email template.");
+			if (string.IsNullOrEmpty(templateViewPath))
+				throw new Exception("Failed to find email template.");
 
-            if (!templateViewPath.EndsWith(".cshtml", StringComparison.OrdinalIgnoreCase))
-                throw new Exception("Template file must end with '.cshtml'");
+			if (!templateViewPath.EndsWith(".cshtml", StringComparison.OrdinalIgnoreCase))
+				throw new Exception("Template file must end with '.cshtml'");
 
-			if(_httpContextAccessor.HttpContext == null)
+			if (_httpContextAccessor.HttpContext == null)
 				throw new Exception("HttpContext is null");
 
 			ActionContext actionContext = new(_httpContextAccessor.HttpContext, new Microsoft.AspNetCore.Routing.RouteData(), new ActionDescriptor());
-            using (StringWriter stringWriter = new())
-            {
-                ViewEngineResult viewResult = _razorViewEngine.GetView(null, templateViewPath, false);
+			using (StringWriter stringWriter = new())
+			{
+				ViewEngineResult viewResult = _razorViewEngine.GetView(null, templateViewPath, false);
 
 				if (!viewResult.Success)
 				{
@@ -159,20 +159,20 @@ namespace uSupport.Services
 				}
 
 				ViewDataDictionary viewData = new(new EmptyModelMetadataProvider(), new ModelStateDictionary())
-                {
-                    Model = model
-                };
-                ViewContext viewContext = new(actionContext,
-                                                viewResult.View,
-                                                viewData,
-                                                new TempDataDictionary(actionContext.HttpContext, _tempDataProvider),
-                                                stringWriter,
-                                                new HtmlHelperOptions());
+				{
+					Model = model
+				};
+				ViewContext viewContext = new(actionContext,
+												viewResult.View,
+												viewData,
+												new TempDataDictionary(actionContext.HttpContext, _tempDataProvider),
+												stringWriter,
+												new HtmlHelperOptions());
 
-                await viewResult.View.RenderAsync(viewContext);
+				await viewResult.View.RenderAsync(viewContext);
 
-                return stringWriter.ToString();
-            }
-        }
+				return stringWriter.ToString();
+			}
+		}
 	}
 }

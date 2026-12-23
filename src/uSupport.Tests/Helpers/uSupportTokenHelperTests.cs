@@ -56,9 +56,9 @@ namespace uSupport.Tests.Helpers
 		public void ReplaceTokens_WithSimpleProperty_ReplacesCorrectly()
 		{
 			string template = "Ticket ID: {ExternalTicketId}";
-			
+
 			var result = uSupportTokenHelper.ReplaceTokens(template, _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo("Ticket ID: ABC-1234-567"));
 		}
 
@@ -66,9 +66,9 @@ namespace uSupport.Tests.Helpers
 		public void ReplaceTokens_WithMultipleProperties_ReplacesAll()
 		{
 			string template = "New ticket '{ExternalTicketId}' - '{Title}' has been created";
-			
+
 			var result = uSupportTokenHelper.ReplaceTokens(template, _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo("New ticket 'ABC-1234-567' - 'Test Ticket Title' has been created"));
 		}
 
@@ -76,9 +76,9 @@ namespace uSupport.Tests.Helpers
 		public void ReplaceTokens_WithNestedProperty_ReplacesCorrectly()
 		{
 			string template = "Ticket {ExternalTicketId} | Status: {Status.Name}";
-			
+
 			var result = uSupportTokenHelper.ReplaceTokens(template, _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo("Ticket ABC-1234-567 | Status: Open"));
 		}
 
@@ -86,9 +86,9 @@ namespace uSupport.Tests.Helpers
 		public void ReplaceTokens_WithNonExistentProperty_ReturnsEmptyString()
 		{
 			string template = "Value: {NonExistentProperty}";
-			
+
 			var result = uSupportTokenHelper.ReplaceTokens(template, _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo("Value: "));
 		}
 
@@ -108,7 +108,7 @@ namespace uSupport.Tests.Helpers
 		public void ReplaceTokens_WithEmptyTemplate_ReturnsEmptyString()
 		{
 			var result = uSupportTokenHelper.ReplaceTokens("", _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo(""));
 		}
 
@@ -117,9 +117,9 @@ namespace uSupport.Tests.Helpers
 		{
 			_testTicket.Status = null;
 			string template = "Status: {Status.Name}";
-			
+
 			var result = uSupportTokenHelper.ReplaceTokens(template, _testTicket);
-			
+
 			Assert.That(result, Is.EqualTo("Status: "));
 		}
 	}

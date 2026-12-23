@@ -7,7 +7,7 @@ using uSupport.Notifications.Tickets;
 
 namespace uSupport.Notifications.Handlers
 {
-	public class TicketHistoryNotificationHandler : INotificationHandler<TicketHistoryNotification>, 
+	public class TicketHistoryNotificationHandler : INotificationHandler<TicketHistoryNotification>,
 		INotificationHandler<CreateTicketNotification>,
 		INotificationHandler<EmailSentNotification>,
 		INotificationHandler<AddTicketCommentNotification>
@@ -65,7 +65,7 @@ namespace uSupport.Notifications.Handlers
 
 			history.ChangesJson = JsonSerializer.Serialize(changes);
 
-			if(!notification.NewTicket?.Status?.Active ?? false)
+			if (!notification.NewTicket?.Status?.Active ?? false)
 				history.ActionType = "Resolved";
 
 			_uSupportTicketHistoryService.Create(history);

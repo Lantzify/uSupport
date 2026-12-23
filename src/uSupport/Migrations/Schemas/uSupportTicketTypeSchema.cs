@@ -8,27 +8,27 @@ namespace uSupport.Migrations.Schemas
 	public class uSupportTicketTypeSchema : uSupportTypeBaseSchema
 	{
 		[Column("Description")]
-        [NullSetting]
-        public string? Description { get; set; }
+		[NullSetting]
+		public string? Description { get; set; }
 
-        [Column("PropertyId")]
-        [NullSetting]
-        public int PropertyId { get; set; }
+		[Column("PropertyId")]
+		[NullSetting]
+		public int PropertyId { get; set; }
 
-        [Column("PropertyName")]
-        [NullSetting]
-        public string? PropertyName { get; set; }
+		[Column("PropertyName")]
+		[NullSetting]
+		public string? PropertyName { get; set; }
 
-        [Column("PropertyDescription")]
-        [NullSetting]
-        public string? PropertyDescription { get; set; }
+		[Column("PropertyDescription")]
+		[NullSetting]
+		public string? PropertyDescription { get; set; }
 
-        [Column("PropertyView")]
-        [NullSetting]
-        public string? PropertyView { get; set; }
+		[Column("PropertyView")]
+		[NullSetting]
+		public string? PropertyView { get; set; }
 
-        [Column("DataTypeKey")]
-        [NullSetting]
-        public Guid? DataTypeKey { get; set; }
-    }
+		[Column("DataTypeKey")]
+		[NullSetting]
+		public Guid? DataTypeKey { get; set; }
+	}
 }

@@ -33,7 +33,7 @@ namespace uSupport.Services
 			try
 			{
 				var statuses = context.Scope.Database.Query<uSupportTicketStatus>($"SELECT * FROM {TicketStatusTableAlias} WHERE [Active] = '1'");
-				
+
 				if (context.Created)
 					context.Scope.Complete();
 

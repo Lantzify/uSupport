@@ -51,7 +51,7 @@ namespace uSupport.Services
 			_httpContextAccessor = httpContextAccessor;
 		}
 
-		public uSupportSettings GetSettings()
+		public uSupportSettings? GetSettings()
 		{
 			var context = GetScope();
 			try
@@ -69,8 +69,12 @@ namespace uSupport.Services
 			}
 		}
 
-		public async Task SendEmail(string toAddress, string subject, string templateViewPath, object model)
+		public Task SendEmail(string toAddress, string subject, string templateViewPath, object model)
+			=> TrySendEmail(toAddress, subject, templateViewPath, model);
+
+		public async Task<bool> TrySendEmail(string toAddress, string subject, string templateViewPath, object model)
 		{
+			var sent = false;
 			try
 			{
                 var smtpSettings = _globalSettings.Value.Smtp;
@@ -78,6 +82,11 @@ namespace uSupport.Services
                 if (string.IsNullOrEmpty(smtpSettings?.From))
                     throw new Exception("Failed to send email. Smtp from is not set in appsettings.");
 
+                // Umbraco only logs this at debug level and returns as if the email was sent
+                if (!_emailSender.CanSendRequiredEmail())
+                    throw new Exception("Failed to send email. No smtp host or pickup directory is set in appsettings.");
+
+                // "None" was the default address in appsettings before 2.4.0; the upgrade copied it to the settings table
                 if (string.IsNullOrEmpty(toAddress) || toAddress == "None")
                     throw new Exception("Failed to send email. TicketUpdateEmail is not set in uSupport settings.");
 
@@ -114,11 +123,17 @@ namespace uSupport.Services
 
 
 				await _emailSender.SendAsync(message, "Contact", false, null);
+				sent = true;
+
+				if (model is uSupportTicket sentTicket)
+					_eventAggregator.Publish(new EmailSentNotification(sentTicket.Id, toAddress, subject, templateViewPath));
             }
 			catch (Exception ex)
 			{
-                _logger.LogError(ex, "Failed to send email");
+                _logger.LogError(ex, sent ? "Email was sent, but handling it afterwards failed" : "Failed to send email");
             }
+
+			return sent;
 		}
 
 		public async Task<string> RenderEmailTemplateAsync(string templateViewPath, object model)

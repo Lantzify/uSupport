@@ -97,18 +97,20 @@ namespace uSupport.Controllers
 			if (!IsSupportUser())
 			{
 				foreach (var item in history.Items)
-				{
-					item.Changes = item.Changes?.Where(x => x.Field != "InternalComment").ToList();
-					item.ChangesJson = null;
-				}
+					item.HideInternalComment();
 			}
 			return Ok(history);
 		}
 
 		[HttpPost]
 		[ProducesResponseType<uSupportTicket>(StatusCodes.Status200OK)]
+		[ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
 		public async Task<IActionResult> Create(CreateTicketRequest request)
 		{
+			var defaultStatus = _uSupportTicketStatusService.GetDefaultStatus();
+			if (defaultStatus == null)
+				return Problem(title: "New tickets need a default status. Make a status the default first.", statusCode: StatusCodes.Status400BadRequest);
+
 			var author = CurrentUser(_backOfficeSecurityAccessor);
 
 			var ticket = _uSupportTicketService.Create(new uSupportTicketSchema
@@ -117,7 +119,7 @@ namespace uSupport.Controllers
 				Summary = _htmlSanitizer.Sanitize(request.Summary),
 				TypeId = request.TypeId,
 				PropertyValue = request.PropertyValue,
-				StatusId = _uSupportTicketStatusService.GetDefaultStatus().Id,
+				StatusId = defaultStatus.Id,
 				AuthorId = author.Id,
 				LastUpdatedBy = author.Name,
 				ExternalTicketId = uSupportExternalIdHelper.Generate()
@@ -147,6 +149,7 @@ namespace uSupport.Controllers
 		[HttpPut("{id:guid}")]
 		[Authorize(Policy = uSupportConstants.uSupportSectionAccess)]
 		[ProducesResponseType<uSupportTicket>(StatusCodes.Status200OK)]
+		[ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
 		[ProducesResponseType(StatusCodes.Status404NotFound)]
 		public async Task<IActionResult> Update(Guid id, UpdateTicketRequest request)
 		{
@@ -160,6 +163,9 @@ namespace uSupport.Controllers
 			if (oldTicket.StatusId != request.StatusId)
 			{
 				var newStatus = _uSupportTicketStatusService.Get(request.StatusId);
+				if (newStatus == null)
+					return Problem(title: "The ticket status doesn't exist.", statusCode: StatusCodes.Status400BadRequest);
+
 				ticket.StatusId = request.StatusId;
 				ticket.Resolved = newStatus.Active ? null : DateTime.Now;
 			}
@@ -179,12 +185,14 @@ namespace uSupport.Controllers
 
 			if (request.SendEmail)
 			{
+				updatedTicket.EmailSent = false;
+
 				var settings = _uSupportSettingsService.GetSettings();
 				if (settings != null && !string.IsNullOrWhiteSpace(updatedTicket.Author?.Email))
 				{
 					updatedTicket.Comments = _uSupportTicketCommentService.GetCommentsFromTicketId(id);
 
-					await _uSupportSettingsService.SendEmail(
+					updatedTicket.EmailSent = await _uSupportSettingsService.TrySendEmail(
 						updatedTicket.Author.Email,
 						uSupportTokenHelper.ReplaceTokens(settings.EmailSubjectUpdateTicket, updatedTicket),
 						settings.EmailTemplateUpdateTicketPath,

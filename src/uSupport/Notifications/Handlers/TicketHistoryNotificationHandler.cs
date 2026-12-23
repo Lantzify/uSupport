@@ -9,7 +9,7 @@ namespace uSupport.Notifications.Handlers
 {
 	public class TicketHistoryNotificationHandler : INotificationHandler<TicketHistoryNotification>, 
 		INotificationHandler<CreateTicketNotification>,
-		INotificationHandler<EmailSendingNotification>,
+		INotificationHandler<EmailSentNotification>,
 		INotificationHandler<AddTicketCommentNotification>
 	{
 		private readonly IuSupportTicketHistoryService _uSupportTicketHistoryService;
@@ -81,7 +81,7 @@ namespace uSupport.Notifications.Handlers
 			});
 		}
 
-		public void Handle(EmailSendingNotification notification)
+		public void Handle(EmailSentNotification notification)
 		{
 			_uSupportTicketHistoryService.Create(new uSupportTicketHistorySchema()
 			{

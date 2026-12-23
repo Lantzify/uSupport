@@ -30,6 +30,7 @@ export default {
 		ticketCreated: 'Ticket %0% was created',
 		ticketSaved: 'Ticket saved',
 		ticketSavedAndSent: 'Ticket saved and email sent to the author',
+		ticketSavedNotSent: "Ticket saved, but the email couldn't be sent. The log has the details",
 		statusSaved: 'Status saved',
 		typeSaved: 'Type saved',
 		saveAndSendEmail: 'Save and send email',

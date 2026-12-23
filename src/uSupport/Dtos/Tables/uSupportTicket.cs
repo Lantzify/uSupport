@@ -24,5 +24,11 @@ namespace uSupport.Dtos.Tables
 		public string? PropertyValue { get; set; }
 		public string? InternalComment { get; set; }
 		public IEnumerable<uSupportTicketComment>? Comments { get; set; }
+
+		/// <summary>
+		/// Set on the response when an update was asked to email the author; otherwise null.
+		/// </summary>
+		[ResultColumn]
+		public bool? EmailSent { get; set; }
 	}
 }

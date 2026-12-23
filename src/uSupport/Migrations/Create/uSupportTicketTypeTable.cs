@@ -12,6 +12,8 @@ namespace uSupport.Migrations.Create
 		protected override void DoMigrate()
 		{
 			Create.Table<uSupportTicketTypeSchema>().Do();
+			// Umbraco puts these values into the SQL unescaped, so apostrophes are doubled.
+			// 1046 is Umbraco's built-in Content Picker; AddDataTypeKeyToTicketTypes turns it into the data type key.
 			Insert.IntoTable(TicketTypeTableAlias)
 				.Row(new {
 					Id = PageErrorTicketTypeGuid,

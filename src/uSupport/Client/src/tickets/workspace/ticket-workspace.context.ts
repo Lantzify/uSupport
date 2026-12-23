@@ -86,8 +86,10 @@ export class USupportTicketWorkspaceContext extends UmbContextBase implements Um
 		if (!updated) return;
 
 		this.#setTicket(updated);
-		(await this.getContext(UMB_NOTIFICATION_CONTEXT))?.peek('positive', {
-			data: { message: this.#localize.term(sendEmail ? 'uSupport_ticketSavedAndSent' : 'uSupport_ticketSaved') },
+		const notSent = sendEmail && !updated.emailSent;
+		const message = notSent ? 'uSupport_ticketSavedNotSent' : sendEmail ? 'uSupport_ticketSavedAndSent' : 'uSupport_ticketSaved';
+		(await this.getContext(UMB_NOTIFICATION_CONTEXT))?.peek(notSent ? 'warning' : 'positive', {
+			data: { message: this.#localize.term(message) },
 		});
 	}
 

@@ -15,7 +15,7 @@ Mapping between Dto and Schema is hand-written in `Helpers/uSupportTypeHelper.cs
 
 ## Composers (all DI lives here)
 
-- `uSupportServicesComposer`: registers services (transient), `uSupportUserHelper`, and the Swagger doc + operation/schema id handlers so the `uSupport` API gets Umbraco-style ids (`GetUsupportTicketById`), which the generated client depends on.
+- `uSupportServicesComposer`: registers services (transient), `uSupportUserHelper`, and the Swagger doc (with its security requirement, which makes the generated client send the token) + operation/schema id handlers so the `uSupport` API gets Umbraco-style ids (`GetUsupportTicketById`), which the generated client depends on.
 - `uSupportAuthorizationComposer`: the `uSupportSectionAccess` policy (user must have the `uSupport` section).
 - `uSupportMigrationComposer`: runs the migration plan on `UmbracoApplicationStartingNotification`.
 - `uSupportNotificationComposer`: wires `TicketHistoryNotificationHandler`.
@@ -66,11 +66,12 @@ Classes in `Notifications/` (Tickets, TicketTypes, TicketStatuses, Comments) are
 
 ## Email
 
-- `uSupportSettingsService.SendEmail` renders a Razor view to a string and sends via Umbraco's `IEmailSender`. It needs `Umbraco:CMS:Global:Smtp:From` in appsettings; failures are logged, never thrown to the caller.
+- `uSupportSettingsService.TrySendEmail` renders a Razor view to a string and sends via Umbraco's `IEmailSender`. It needs `Umbraco:CMS:Global:Smtp:From` and an SMTP host or pickup directory in appsettings; failures are logged and returned as `false`, never thrown to the caller. `SendEmail` is the same without the result.
+- `EmailSendingNotification` goes out before the send, `EmailSentNotification` only after a successful one; ticket history listens to the second. A ticket update returns the result as `EmailSent`, which the UI shows.
 - Templates inherit `uSupport.Extensions.uSupportTemplate<uSupportTicket>` (gives `GetBaseUrl`). Defaults are in `Views/Partials/uSupport/Emails/`; sites can point settings at their own views.
 - Subjects use `{Property.Path}` tokens resolved against the ticket by `uSupportTokenHelper.ReplaceTokens` (e.g. `{ExternalTicketId}`, `{Status.Name}`).
 - Who gets mail: new ticket -> `TicketUpdateEmail` (comma-separated allowed); update with "send email" -> ticket author; comment -> author if someone else commented, otherwise `TicketUpdateEmail`.
 
 ## Tests
 
-`src/uSupport.Tests` (NUnit 3). Only database-free logic is covered: token replacement, sort whitelist, picker migration conversion. Put new pure logic where it can be tested the same way; behaviour through the UI is covered by `src/uSupport.E2E`.
+`src/uSupport.Tests` (NUnit 3). Only database-free logic is covered: token replacement, sort whitelist, picker migration conversion, migration state keys, hiding internal comments in history. Put new pure logic where it can be tested the same way; behaviour through the UI is covered by `src/uSupport.E2E`.

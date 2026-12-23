@@ -14,7 +14,7 @@ import {
 	type USupportTicketTypeModel,
 } from '../api/index.js';
 
-// The generated client is only touched here; the rest of the package uses these names.
+// The generated client is only called here (index.ts configures it); the rest of the package uses these names.
 export type {
 	USupportTicketModel as Ticket,
 	USupportTicketTypeModel as TicketType,

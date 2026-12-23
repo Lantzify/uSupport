@@ -119,6 +119,7 @@ export type USupportTicketModel = {
     propertyValue?: string | null;
     internalComment?: string | null;
     comments?: Array<USupportTicketCommentModel> | null;
+    emailSent?: boolean | null;
 };
 
 export type USupportTicketStatusModel = {
@@ -162,6 +163,17 @@ export type GetUsupportSettingsData = {
     url: '/umbraco/management/api/v1/usupport/settings';
 };
 
+export type GetUsupportSettingsErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+};
+
 export type GetUsupportSettingsResponses = {
     /**
      * OK
@@ -176,6 +188,21 @@ export type PutUsupportSettingsData = {
     path?: never;
     query?: never;
     url: '/umbraco/management/api/v1/usupport/settings';
+};
+
+export type PutUsupportSettingsErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
+     * Not Found
+     */
+    404: unknown;
 };
 
 export type PutUsupportSettingsResponses = {
@@ -195,6 +222,10 @@ export type PostUsupportTicketCommentData = {
 };
 
 export type PostUsupportTicketCommentErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
     /**
      * Not Found
      */
@@ -221,6 +252,13 @@ export type GetUsupportTicketCommentTicketByTicketIdData = {
     url: '/umbraco/management/api/v1/usupport/ticket-comment/ticket/{ticketId}';
 };
 
+export type GetUsupportTicketCommentTicketByTicketIdErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
 export type GetUsupportTicketCommentTicketByTicketIdResponses = {
     /**
      * OK
@@ -237,6 +275,13 @@ export type GetUsupportTicketStatusData = {
     url: '/umbraco/management/api/v1/usupport/ticket-status';
 };
 
+export type GetUsupportTicketStatusErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
 export type GetUsupportTicketStatusResponses = {
     /**
      * OK
@@ -251,6 +296,17 @@ export type PostUsupportTicketStatusData = {
     path?: never;
     query?: never;
     url: '/umbraco/management/api/v1/usupport/ticket-status';
+};
+
+export type PostUsupportTicketStatusErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type PostUsupportTicketStatusResponses = {
@@ -277,6 +333,14 @@ export type DeleteUsupportTicketStatusByIdErrors = {
      */
     400: ProblemDetails;
     /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
@@ -301,6 +365,10 @@ export type GetUsupportTicketStatusByIdData = {
 };
 
 export type GetUsupportTicketStatusByIdErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
     /**
      * Not Found
      */
@@ -331,6 +399,14 @@ export type PutUsupportTicketStatusByIdErrors = {
      */
     400: ProblemDetails;
     /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
@@ -356,6 +432,13 @@ export type GetUsupportTicketStatusByIdDependentTicketsData = {
     url: '/umbraco/management/api/v1/usupport/ticket-status/{id}/dependent-tickets';
 };
 
+export type GetUsupportTicketStatusByIdDependentTicketsErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
 export type GetUsupportTicketStatusByIdDependentTicketsResponses = {
     /**
      * OK
@@ -372,6 +455,17 @@ export type PutUsupportTicketStatusSortData = {
     url: '/umbraco/management/api/v1/usupport/ticket-status/sort';
 };
 
+export type PutUsupportTicketStatusSortErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+};
+
 export type PutUsupportTicketStatusSortResponses = {
     /**
      * OK
@@ -384,6 +478,13 @@ export type GetUsupportTicketTypeData = {
     path?: never;
     query?: never;
     url: '/umbraco/management/api/v1/usupport/ticket-type';
+};
+
+export type GetUsupportTicketTypeErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
 };
 
 export type GetUsupportTicketTypeResponses = {
@@ -407,6 +508,14 @@ export type PostUsupportTicketTypeErrors = {
      * Bad Request
      */
     400: ProblemDetails;
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type PostUsupportTicketTypeError = PostUsupportTicketTypeErrors[keyof PostUsupportTicketTypeErrors];
@@ -435,6 +544,14 @@ export type DeleteUsupportTicketTypeByIdErrors = {
      */
     400: ProblemDetails;
     /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
@@ -459,6 +576,10 @@ export type GetUsupportTicketTypeByIdData = {
 };
 
 export type GetUsupportTicketTypeByIdErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
     /**
      * Not Found
      */
@@ -489,6 +610,14 @@ export type PutUsupportTicketTypeByIdErrors = {
      */
     400: ProblemDetails;
     /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
@@ -514,6 +643,13 @@ export type GetUsupportTicketTypeByIdDependentTicketsData = {
     url: '/umbraco/management/api/v1/usupport/ticket-type/{id}/dependent-tickets';
 };
 
+export type GetUsupportTicketTypeByIdDependentTicketsErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
 export type GetUsupportTicketTypeByIdDependentTicketsResponses = {
     /**
      * OK
@@ -530,6 +666,17 @@ export type PutUsupportTicketTypeSortData = {
     url: '/umbraco/management/api/v1/usupport/ticket-type/sort';
 };
 
+export type PutUsupportTicketTypeSortErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+};
+
 export type PutUsupportTicketTypeSortResponses = {
     /**
      * OK
@@ -543,6 +690,19 @@ export type PostUsupportTicketData = {
     query?: never;
     url: '/umbraco/management/api/v1/usupport/ticket';
 };
+
+export type PostUsupportTicketErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
+export type PostUsupportTicketError = PostUsupportTicketErrors[keyof PostUsupportTicketErrors];
 
 export type PostUsupportTicketResponses = {
     /**
@@ -563,6 +723,14 @@ export type DeleteUsupportTicketByIdData = {
 };
 
 export type DeleteUsupportTicketByIdErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
     /**
      * Not Found
      */
@@ -586,6 +754,10 @@ export type GetUsupportTicketByIdData = {
 };
 
 export type GetUsupportTicketByIdErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
     /**
      * Not Found
      */
@@ -612,10 +784,24 @@ export type PutUsupportTicketByIdData = {
 
 export type PutUsupportTicketByIdErrors = {
     /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
 };
+
+export type PutUsupportTicketByIdError = PutUsupportTicketByIdErrors[keyof PutUsupportTicketByIdErrors];
 
 export type PutUsupportTicketByIdResponses = {
     /**
@@ -635,6 +821,13 @@ export type GetUsupportTicketByIdHistoryData = {
         page?: number;
     };
     url: '/umbraco/management/api/v1/usupport/ticket/{id}/history';
+};
+
+export type GetUsupportTicketByIdHistoryErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
 };
 
 export type GetUsupportTicketByIdHistoryResponses = {
@@ -658,6 +851,13 @@ export type GetUsupportTicketActiveData = {
     url: '/umbraco/management/api/v1/usupport/ticket/active';
 };
 
+export type GetUsupportTicketActiveErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
+};
+
 export type GetUsupportTicketActiveResponses = {
     /**
      * OK
@@ -672,6 +872,13 @@ export type GetUsupportTicketAnyResolvedData = {
     path?: never;
     query?: never;
     url: '/umbraco/management/api/v1/usupport/ticket/any-resolved';
+};
+
+export type GetUsupportTicketAnyResolvedErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
 };
 
 export type GetUsupportTicketAnyResolvedResponses = {
@@ -693,6 +900,13 @@ export type GetUsupportTicketResolvedData = {
         sortDescending?: boolean;
     };
     url: '/umbraco/management/api/v1/usupport/ticket/resolved';
+};
+
+export type GetUsupportTicketResolvedErrors = {
+    /**
+     * The resource is protected and requires an authentication token
+     */
+    401: unknown;
 };
 
 export type GetUsupportTicketResolvedResponses = {

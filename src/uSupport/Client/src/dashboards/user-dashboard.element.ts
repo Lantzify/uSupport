@@ -5,7 +5,7 @@ import { USUPPORT_CREATE_TICKET_MODAL, USUPPORT_OPEN_TICKET_MODAL } from '../tic
 import type { USupportTicketsTableElement } from '../tickets/components/tickets-table.element.js';
 import '../tickets/components/tickets-table.element.js';
 
-/** "Support" dashboard in the Content section: create tickets and follow your tickets. */
+/** "Support" dashboard in the Content section: create tickets and follow all tickets. */
 @customElement('usupport-user-dashboard')
 export class USupportUserDashboardElement extends UmbLitElement {
 	@query('usupport-tickets-table[list="active"]')

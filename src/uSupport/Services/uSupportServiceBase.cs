@@ -44,14 +44,15 @@ namespace uSupport.Services.Interfaces
 			if (string.IsNullOrWhiteSpace(idValue) || !Guid.TryParse(idValue, out var id) || id == Guid.Empty)
 				throw new InvalidOperationException($"Failed to create {typeof(T).Name}: Invalid or missing Id after insert.");
 
-			return Get(id);
+			return Get(id) ?? throw new InvalidOperationException($"Failed to create {typeof(T).Name}: not found after insert.");
 		}
 
-		public virtual T Get(Guid id)
+		public virtual T? Get(Guid id)
 		{
 			var context = GetScope();
 			try
 			{
+				// SQLite stores ids as upper-case text and compares them exactly; Guid formats as lower case
 				var sql = new Sql()
 							.Select("*")
 							.From(_tableAlias)
@@ -112,7 +113,7 @@ namespace uSupport.Services.Interfaces
 					context.Scope.Dispose();
 			}
 
-			return Get(id);
+			return Get(id) ?? throw new InvalidOperationException($"Failed to update {typeof(T).Name}: no row with Id {id}.");
 		}
 
 		public virtual void Delete(Guid id)
@@ -132,6 +133,8 @@ namespace uSupport.Services.Interfaces
 			}
 		}
 
+		// Join the ambient scope instead of nesting: reads never call Complete(), and an uncompleted
+		// nested scope makes Umbraco roll back the outer one without an error.
 		protected ScopeContext GetScope()
 		{
 			var ambient = _scopeAccessor.AmbientScope;

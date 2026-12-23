@@ -13,7 +13,7 @@ namespace uSupport.Services
 			IScopeAccessor scopeAccessor) : base(TicketStatusTableAlias, scopeProvider, scopeAccessor)
 		{ }
 
-		public uSupportTicketStatus GetDefaultStatus()
+		public uSupportTicketStatus? GetDefaultStatus()
 		{
 			var context = GetScope();
 			try

@@ -26,6 +26,11 @@ jobs:
         run: npm ci
         working-directory: src/uSupport/Client
 
+      - name: Set the version in the package manifest
+        run: |
+          sed -i 's/"version": ".*"/"version": "${{github.ref_name}}"/' public/umbraco-package.json
+        working-directory: src/uSupport/Client
+
       - name: Build frontend assets
         run: npm run build
         working-directory: src/uSupport/Client

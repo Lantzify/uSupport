@@ -15,7 +15,6 @@
 
 	<PropertyGroup>
 		<PackageId>uSupport</PackageId>
-		<Version>17.0.0</Version>
 		<Title>uSupport</Title>
 		<Authors>Lantzify</Authors>
 		<Owners>Lantzify</Owners>

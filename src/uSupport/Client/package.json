@@ -16,7 +16,8 @@
     "vite": "^7.3.8"
   },
   "overrides": {
-    "dompurify": "^3.4.17",
+    "cross-spawn": "^7.1.1",
+    "dompurify": "^3.5.0",
     "js-yaml": "^4.3.2"
   }
 }

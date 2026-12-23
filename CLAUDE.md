@@ -81,4 +81,3 @@ Seed GUIDs for the default types and statuses are in `src/uSupport/Constants/uSu
 - Existing installs upgrade in place. Schema changes go through a new migration step, never by editing an old one (see backend CLAUDE.md).
 - Notifications and the REST API are a public contract for Automate/uSync. Add, don't rename or remove.
 - Every UI string goes through localization (`en.ts` and `ja.ts`).
-- Shortcuts are marked in code as `ponytail:` or `shortcut:` comments with their limit; keep that format.

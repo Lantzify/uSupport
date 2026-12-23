@@ -41,7 +41,7 @@ Run from the repo root unless noted.
 | Unit tests | `dotnet test src/uSupport.Tests` |
 | Fix C# whitespace (tabs, PRs fail without it) | `dotnet format whitespace src/uSupport.slnx` |
 | E2E tests | `cd src/uSupport.E2E && npm ci && npx playwright test` (starts the site on 44318 if not running) |
-| Pack | `dotnet pack -c Release src/uSupport /p:Version=17.x.y` (output: `src/uSupport/build/Release`) |
+| Pack | `dotnet pack -c Release src/uSupport -p:Version=17.x.y` (output: `src/uSupport/build/Release`) |
 
 Demo site logins (unattended install, local only): admin `admin@admin.com` / `password123`; the E2E setup also creates editor `editor@editor.com` / `password123`.
 
@@ -50,7 +50,7 @@ Demo site logins (unattended install, local only): admin `admin@admin.com` / `pa
 - `v17/dev` is where work happens; PRs go to `v17/main`. `main` follows the latest major. `v13/main` is the legacy line.
 - The C# whitespace check, unit tests and E2E run on PRs to `v*/main`. Claude code review runs on PRs.
 - Publishing a GitHub release runs `.github/workflows/main.yml`: builds the client, runs unit tests, packs with the release tag as version, pushes to NuGet.
-- When bumping the version, update all of: `src/uSupport/uSupport.csproj` `<Version>`, `src/package.json`, `src/uSupport/Client/package.json`, `src/uSupport/Client/public/umbraco-package.json`.
+- The release tag sets the version, in the NuGet package and in `umbraco-package.json`. Don't bump it in files.
 
 ## Feature workflow
 

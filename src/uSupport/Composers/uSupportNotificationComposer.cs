@@ -12,7 +12,7 @@ namespace uSupport.Composers
 		{
 			builder.AddNotificationHandler<TicketHistoryNotification, TicketHistoryNotificationHandler>()
 				.AddNotificationHandler<CreateTicketNotification, TicketHistoryNotificationHandler>()
-				.AddNotificationHandler<EmailSendingNotification, TicketHistoryNotificationHandler>()
+				.AddNotificationHandler<EmailSentNotification, TicketHistoryNotificationHandler>()
 				.AddNotificationHandler<AddTicketCommentNotification, TicketHistoryNotificationHandler>();
 		}
 	}

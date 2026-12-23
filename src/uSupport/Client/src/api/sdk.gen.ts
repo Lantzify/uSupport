@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteUsupportTicketByIdData, DeleteUsupportTicketByIdErrors, DeleteUsupportTicketByIdResponses, DeleteUsupportTicketStatusByIdData, DeleteUsupportTicketStatusByIdErrors, DeleteUsupportTicketStatusByIdResponses, DeleteUsupportTicketTypeByIdData, DeleteUsupportTicketTypeByIdErrors, DeleteUsupportTicketTypeByIdResponses, GetUsupportSettingsData, GetUsupportSettingsResponses, GetUsupportTicketActiveData, GetUsupportTicketActiveResponses, GetUsupportTicketAnyResolvedData, GetUsupportTicketAnyResolvedResponses, GetUsupportTicketByIdData, GetUsupportTicketByIdErrors, GetUsupportTicketByIdHistoryData, GetUsupportTicketByIdHistoryResponses, GetUsupportTicketByIdResponses, GetUsupportTicketCommentTicketByTicketIdData, GetUsupportTicketCommentTicketByTicketIdResponses, GetUsupportTicketResolvedData, GetUsupportTicketResolvedResponses, GetUsupportTicketStatusByIdData, GetUsupportTicketStatusByIdDependentTicketsData, GetUsupportTicketStatusByIdDependentTicketsResponses, GetUsupportTicketStatusByIdErrors, GetUsupportTicketStatusByIdResponses, GetUsupportTicketStatusData, GetUsupportTicketStatusResponses, GetUsupportTicketTypeByIdData, GetUsupportTicketTypeByIdDependentTicketsData, GetUsupportTicketTypeByIdDependentTicketsResponses, GetUsupportTicketTypeByIdErrors, GetUsupportTicketTypeByIdResponses, GetUsupportTicketTypeData, GetUsupportTicketTypeResponses, PostUsupportTicketCommentData, PostUsupportTicketCommentErrors, PostUsupportTicketCommentResponses, PostUsupportTicketData, PostUsupportTicketResponses, PostUsupportTicketStatusData, PostUsupportTicketStatusResponses, PostUsupportTicketTypeData, PostUsupportTicketTypeErrors, PostUsupportTicketTypeResponses, PutUsupportSettingsData, PutUsupportSettingsResponses, PutUsupportTicketByIdData, PutUsupportTicketByIdErrors, PutUsupportTicketByIdResponses, PutUsupportTicketStatusByIdData, PutUsupportTicketStatusByIdErrors, PutUsupportTicketStatusByIdResponses, PutUsupportTicketStatusSortData, PutUsupportTicketStatusSortResponses, PutUsupportTicketTypeByIdData, PutUsupportTicketTypeByIdErrors, PutUsupportTicketTypeByIdResponses, PutUsupportTicketTypeSortData, PutUsupportTicketTypeSortResponses } from './types.gen';
+import type { DeleteUsupportTicketByIdData, DeleteUsupportTicketByIdErrors, DeleteUsupportTicketByIdResponses, DeleteUsupportTicketStatusByIdData, DeleteUsupportTicketStatusByIdErrors, DeleteUsupportTicketStatusByIdResponses, DeleteUsupportTicketTypeByIdData, DeleteUsupportTicketTypeByIdErrors, DeleteUsupportTicketTypeByIdResponses, GetUsupportSettingsData, GetUsupportSettingsErrors, GetUsupportSettingsResponses, GetUsupportTicketActiveData, GetUsupportTicketActiveErrors, GetUsupportTicketActiveResponses, GetUsupportTicketAnyResolvedData, GetUsupportTicketAnyResolvedErrors, GetUsupportTicketAnyResolvedResponses, GetUsupportTicketByIdData, GetUsupportTicketByIdErrors, GetUsupportTicketByIdHistoryData, GetUsupportTicketByIdHistoryErrors, GetUsupportTicketByIdHistoryResponses, GetUsupportTicketByIdResponses, GetUsupportTicketCommentTicketByTicketIdData, GetUsupportTicketCommentTicketByTicketIdErrors, GetUsupportTicketCommentTicketByTicketIdResponses, GetUsupportTicketResolvedData, GetUsupportTicketResolvedErrors, GetUsupportTicketResolvedResponses, GetUsupportTicketStatusByIdData, GetUsupportTicketStatusByIdDependentTicketsData, GetUsupportTicketStatusByIdDependentTicketsErrors, GetUsupportTicketStatusByIdDependentTicketsResponses, GetUsupportTicketStatusByIdErrors, GetUsupportTicketStatusByIdResponses, GetUsupportTicketStatusData, GetUsupportTicketStatusErrors, GetUsupportTicketStatusResponses, GetUsupportTicketTypeByIdData, GetUsupportTicketTypeByIdDependentTicketsData, GetUsupportTicketTypeByIdDependentTicketsErrors, GetUsupportTicketTypeByIdDependentTicketsResponses, GetUsupportTicketTypeByIdErrors, GetUsupportTicketTypeByIdResponses, GetUsupportTicketTypeData, GetUsupportTicketTypeErrors, GetUsupportTicketTypeResponses, PostUsupportTicketCommentData, PostUsupportTicketCommentErrors, PostUsupportTicketCommentResponses, PostUsupportTicketData, PostUsupportTicketErrors, PostUsupportTicketResponses, PostUsupportTicketStatusData, PostUsupportTicketStatusErrors, PostUsupportTicketStatusResponses, PostUsupportTicketTypeData, PostUsupportTicketTypeErrors, PostUsupportTicketTypeResponses, PutUsupportSettingsData, PutUsupportSettingsErrors, PutUsupportSettingsResponses, PutUsupportTicketByIdData, PutUsupportTicketByIdErrors, PutUsupportTicketByIdResponses, PutUsupportTicketStatusByIdData, PutUsupportTicketStatusByIdErrors, PutUsupportTicketStatusByIdResponses, PutUsupportTicketStatusSortData, PutUsupportTicketStatusSortErrors, PutUsupportTicketStatusSortResponses, PutUsupportTicketTypeByIdData, PutUsupportTicketTypeByIdErrors, PutUsupportTicketTypeByIdResponses, PutUsupportTicketTypeSortData, PutUsupportTicketTypeSortErrors, PutUsupportTicketTypeSortResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -20,14 +20,26 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 
 export class SettingsService {
     public static getUsupportSettings<ThrowOnError extends boolean = false>(options?: Options<GetUsupportSettingsData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportSettingsResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportSettingsResponses, GetUsupportSettingsErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/settings',
             ...options
         });
     }
     
     public static putUsupportSettings<ThrowOnError extends boolean = false>(options?: Options<PutUsupportSettingsData, ThrowOnError>) {
-        return (options?.client ?? client).put<PutUsupportSettingsResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).put<PutUsupportSettingsResponses, PutUsupportSettingsErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/settings',
             ...options,
             headers: {
@@ -41,6 +53,12 @@ export class SettingsService {
 export class TicketCommentService {
     public static postUsupportTicketComment<ThrowOnError extends boolean = false>(options?: Options<PostUsupportTicketCommentData, ThrowOnError>) {
         return (options?.client ?? client).post<PostUsupportTicketCommentResponses, PostUsupportTicketCommentErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-comment',
             ...options,
             headers: {
@@ -51,7 +69,13 @@ export class TicketCommentService {
     }
     
     public static getUsupportTicketCommentTicketByTicketId<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketCommentTicketByTicketIdData, ThrowOnError>) {
-        return (options.client ?? client).get<GetUsupportTicketCommentTicketByTicketIdResponses, unknown, ThrowOnError>({
+        return (options.client ?? client).get<GetUsupportTicketCommentTicketByTicketIdResponses, GetUsupportTicketCommentTicketByTicketIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-comment/ticket/{ticketId}',
             ...options
         });
@@ -60,14 +84,26 @@ export class TicketCommentService {
 
 export class TicketStatusService {
     public static getUsupportTicketStatus<ThrowOnError extends boolean = false>(options?: Options<GetUsupportTicketStatusData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportTicketStatusResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportTicketStatusResponses, GetUsupportTicketStatusErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status',
             ...options
         });
     }
     
     public static postUsupportTicketStatus<ThrowOnError extends boolean = false>(options?: Options<PostUsupportTicketStatusData, ThrowOnError>) {
-        return (options?.client ?? client).post<PostUsupportTicketStatusResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).post<PostUsupportTicketStatusResponses, PostUsupportTicketStatusErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status',
             ...options,
             headers: {
@@ -79,6 +115,12 @@ export class TicketStatusService {
     
     public static deleteUsupportTicketStatusById<ThrowOnError extends boolean = false>(options: Options<DeleteUsupportTicketStatusByIdData, ThrowOnError>) {
         return (options.client ?? client).delete<DeleteUsupportTicketStatusByIdResponses, DeleteUsupportTicketStatusByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status/{id}',
             ...options
         });
@@ -86,6 +128,12 @@ export class TicketStatusService {
     
     public static getUsupportTicketStatusById<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketStatusByIdData, ThrowOnError>) {
         return (options.client ?? client).get<GetUsupportTicketStatusByIdResponses, GetUsupportTicketStatusByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status/{id}',
             ...options
         });
@@ -93,6 +141,12 @@ export class TicketStatusService {
     
     public static putUsupportTicketStatusById<ThrowOnError extends boolean = false>(options: Options<PutUsupportTicketStatusByIdData, ThrowOnError>) {
         return (options.client ?? client).put<PutUsupportTicketStatusByIdResponses, PutUsupportTicketStatusByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status/{id}',
             ...options,
             headers: {
@@ -103,14 +157,26 @@ export class TicketStatusService {
     }
     
     public static getUsupportTicketStatusByIdDependentTickets<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketStatusByIdDependentTicketsData, ThrowOnError>) {
-        return (options.client ?? client).get<GetUsupportTicketStatusByIdDependentTicketsResponses, unknown, ThrowOnError>({
+        return (options.client ?? client).get<GetUsupportTicketStatusByIdDependentTicketsResponses, GetUsupportTicketStatusByIdDependentTicketsErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status/{id}/dependent-tickets',
             ...options
         });
     }
     
     public static putUsupportTicketStatusSort<ThrowOnError extends boolean = false>(options?: Options<PutUsupportTicketStatusSortData, ThrowOnError>) {
-        return (options?.client ?? client).put<PutUsupportTicketStatusSortResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).put<PutUsupportTicketStatusSortResponses, PutUsupportTicketStatusSortErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-status/sort',
             ...options,
             headers: {
@@ -123,7 +189,13 @@ export class TicketStatusService {
 
 export class TicketTypeService {
     public static getUsupportTicketType<ThrowOnError extends boolean = false>(options?: Options<GetUsupportTicketTypeData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportTicketTypeResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportTicketTypeResponses, GetUsupportTicketTypeErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type',
             ...options
         });
@@ -131,6 +203,12 @@ export class TicketTypeService {
     
     public static postUsupportTicketType<ThrowOnError extends boolean = false>(options?: Options<PostUsupportTicketTypeData, ThrowOnError>) {
         return (options?.client ?? client).post<PostUsupportTicketTypeResponses, PostUsupportTicketTypeErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type',
             ...options,
             headers: {
@@ -142,6 +220,12 @@ export class TicketTypeService {
     
     public static deleteUsupportTicketTypeById<ThrowOnError extends boolean = false>(options: Options<DeleteUsupportTicketTypeByIdData, ThrowOnError>) {
         return (options.client ?? client).delete<DeleteUsupportTicketTypeByIdResponses, DeleteUsupportTicketTypeByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type/{id}',
             ...options
         });
@@ -149,6 +233,12 @@ export class TicketTypeService {
     
     public static getUsupportTicketTypeById<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketTypeByIdData, ThrowOnError>) {
         return (options.client ?? client).get<GetUsupportTicketTypeByIdResponses, GetUsupportTicketTypeByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type/{id}',
             ...options
         });
@@ -156,6 +246,12 @@ export class TicketTypeService {
     
     public static putUsupportTicketTypeById<ThrowOnError extends boolean = false>(options: Options<PutUsupportTicketTypeByIdData, ThrowOnError>) {
         return (options.client ?? client).put<PutUsupportTicketTypeByIdResponses, PutUsupportTicketTypeByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type/{id}',
             ...options,
             headers: {
@@ -166,14 +262,26 @@ export class TicketTypeService {
     }
     
     public static getUsupportTicketTypeByIdDependentTickets<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketTypeByIdDependentTicketsData, ThrowOnError>) {
-        return (options.client ?? client).get<GetUsupportTicketTypeByIdDependentTicketsResponses, unknown, ThrowOnError>({
+        return (options.client ?? client).get<GetUsupportTicketTypeByIdDependentTicketsResponses, GetUsupportTicketTypeByIdDependentTicketsErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type/{id}/dependent-tickets',
             ...options
         });
     }
     
     public static putUsupportTicketTypeSort<ThrowOnError extends boolean = false>(options?: Options<PutUsupportTicketTypeSortData, ThrowOnError>) {
-        return (options?.client ?? client).put<PutUsupportTicketTypeSortResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).put<PutUsupportTicketTypeSortResponses, PutUsupportTicketTypeSortErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket-type/sort',
             ...options,
             headers: {
@@ -186,7 +294,13 @@ export class TicketTypeService {
 
 export class TicketService {
     public static postUsupportTicket<ThrowOnError extends boolean = false>(options?: Options<PostUsupportTicketData, ThrowOnError>) {
-        return (options?.client ?? client).post<PostUsupportTicketResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).post<PostUsupportTicketResponses, PostUsupportTicketErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket',
             ...options,
             headers: {
@@ -198,6 +312,12 @@ export class TicketService {
     
     public static deleteUsupportTicketById<ThrowOnError extends boolean = false>(options: Options<DeleteUsupportTicketByIdData, ThrowOnError>) {
         return (options.client ?? client).delete<DeleteUsupportTicketByIdResponses, DeleteUsupportTicketByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/{id}',
             ...options
         });
@@ -205,6 +325,12 @@ export class TicketService {
     
     public static getUsupportTicketById<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketByIdData, ThrowOnError>) {
         return (options.client ?? client).get<GetUsupportTicketByIdResponses, GetUsupportTicketByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/{id}',
             ...options
         });
@@ -212,6 +338,12 @@ export class TicketService {
     
     public static putUsupportTicketById<ThrowOnError extends boolean = false>(options: Options<PutUsupportTicketByIdData, ThrowOnError>) {
         return (options.client ?? client).put<PutUsupportTicketByIdResponses, PutUsupportTicketByIdErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/{id}',
             ...options,
             headers: {
@@ -222,28 +354,52 @@ export class TicketService {
     }
     
     public static getUsupportTicketByIdHistory<ThrowOnError extends boolean = false>(options: Options<GetUsupportTicketByIdHistoryData, ThrowOnError>) {
-        return (options.client ?? client).get<GetUsupportTicketByIdHistoryResponses, unknown, ThrowOnError>({
+        return (options.client ?? client).get<GetUsupportTicketByIdHistoryResponses, GetUsupportTicketByIdHistoryErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/{id}/history',
             ...options
         });
     }
     
     public static getUsupportTicketActive<ThrowOnError extends boolean = false>(options?: Options<GetUsupportTicketActiveData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportTicketActiveResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportTicketActiveResponses, GetUsupportTicketActiveErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/active',
             ...options
         });
     }
     
     public static getUsupportTicketAnyResolved<ThrowOnError extends boolean = false>(options?: Options<GetUsupportTicketAnyResolvedData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportTicketAnyResolvedResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportTicketAnyResolvedResponses, GetUsupportTicketAnyResolvedErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/any-resolved',
             ...options
         });
     }
     
     public static getUsupportTicketResolved<ThrowOnError extends boolean = false>(options?: Options<GetUsupportTicketResolvedData, ThrowOnError>) {
-        return (options?.client ?? client).get<GetUsupportTicketResolvedResponses, unknown, ThrowOnError>({
+        return (options?.client ?? client).get<GetUsupportTicketResolvedResponses, GetUsupportTicketResolvedErrors, ThrowOnError>({
+            security: [
+                {
+                    scheme: 'bearer',
+                    type: 'http'
+                }
+            ],
             url: '/umbraco/management/api/v1/usupport/ticket/resolved',
             ...options
         });

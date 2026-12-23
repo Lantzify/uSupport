@@ -25,9 +25,12 @@ namespace uSupport.Controllers
 
 		[HttpPut]
 		[ProducesResponseType<uSupportSettings>(StatusCodes.Status200OK)]
+		[ProducesResponseType(StatusCodes.Status404NotFound)]
 		public IActionResult Update(uSupportSettings model)
 		{
 			var existing = _uSupportSettingsService.GetSettings();
+			if (existing == null)
+				return NotFound();
 
 			return Ok(_uSupportSettingsService.Update(new uSupportSettingsSchema
 			{

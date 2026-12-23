@@ -4,9 +4,9 @@
   "version": "17.0.0",
   "type": "module",
   "scripts": {
-    "build": "tsc && vite build",
+    "build": "node check-api-imports.js && tsc && vite build",
     "watch": "vite build --watch",
-    "generate": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 openapi-ts"
+    "generate": "cross-env NODE_OPTIONS=--use-system-ca openapi-ts"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",

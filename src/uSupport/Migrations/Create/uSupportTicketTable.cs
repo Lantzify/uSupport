@@ -3,8 +3,8 @@ using Umbraco.Cms.Infrastructure.Migrations;
 
 namespace uSupport.Migrations.Create
 {
-    public class uSupportTicketTable : uSupportMigrationBase
-    {
+	public class uSupportTicketTable : uSupportMigrationBase
+	{
 		public uSupportTicketTable(IMigrationContext context) : base(context)
 		{ }
 

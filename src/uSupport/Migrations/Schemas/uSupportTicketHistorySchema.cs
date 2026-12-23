@@ -12,7 +12,7 @@ namespace uSupport.Migrations.Schemas
 		[PrimaryKeyColumn(AutoIncrement = false)]
 		[Column("Id")]
 		public Guid Id { get; set; } = Guid.NewGuid();
-		
+
 		[Column("TicketId")]
 		public Guid TicketId { get; set; }
 

@@ -51,6 +51,30 @@ namespace uSupport.Services
 			}
 		}
 
+		public IEnumerable<uSupportTicket> GetByTypeId(Guid typeId) => GetByColumn("TypeId", typeId);
+
+		public IEnumerable<uSupportTicket> GetByStatusId(Guid statusId) => GetByColumn("StatusId", statusId);
+
+		private IEnumerable<uSupportTicket> GetByColumn(string column, Guid id)
+		{
+			var context = GetScope();
+			try
+			{
+				var sql = new Sql()
+								.Select("*")
+								.From(TicketTableAlias)
+								.Where($"{column} = UPPER('{id}')")
+								.OrderBy("LastUpdated DESC");
+
+				return context.Scope.Database.Fetch<uSupportTicket>(sql);
+			}
+			finally
+			{
+				if (context.Created)
+					context.Scope.Dispose();
+			}
+		}
+
 		public uSupportPage<uSupportTicket> GetPagedActiveTickets(long page, string? searchTerm = null, uSupportSort? sort = null)
 		{
 			var context = GetScope();
@@ -165,7 +189,7 @@ namespace uSupport.Services
 			}
 		}
 
-		public override uSupportTicket Get(Guid id)
+		public override uSupportTicket? Get(Guid id)
 		{
 			var context = GetScope();
 			try
@@ -210,7 +234,7 @@ namespace uSupport.Services
 					context.Scope.Dispose();
 			}
 
-			var ticket = Get(dto.Id);
+			var ticket = Get(dto.Id) ?? throw new InvalidOperationException($"Failed to update ticket: no row with Id {dto.Id}.");
 			_eventAggregator.Publish(new UpdateTicketNotification(ticket));
 
 			return ticket;

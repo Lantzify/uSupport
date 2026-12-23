@@ -33,7 +33,7 @@ namespace uSupport.Migrations.Updates._17._0._0
 			if (pickerTypeIds.Count == 0)
 				return;
 
-			// ponytail: loads every ticket's value once; fine for a one-off migration at ticket-system volumes
+			// Loads every ticket's value once; fine for a one-off migration at ticket-system volumes
 			var tickets = Database.Fetch<uSupportTicketSchema>(new Sql($"SELECT Id, TypeId, PropertyValue FROM {TicketTableAlias} WHERE PropertyValue IS NOT NULL"))
 				.Where(x => pickerTypeIds.Contains(x.TypeId));
 

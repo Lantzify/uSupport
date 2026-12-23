@@ -1,4 +1,4 @@
-import type { UmbLocalizationDictionary } from '@umbraco-cms/backoffice/localization-api';
+import type en from './en.js';
 
 export default {
     sections: {
@@ -30,6 +30,7 @@ export default {
         ticketCreated: 'チケット %0% を作成しました',
         ticketSaved: 'チケットを保存しました',
         ticketSavedAndSent: 'チケットを保存し、作成者にメールを送信しました',
+        ticketSavedNotSent: 'チケットを保存しましたが、メールを送信できませんでした。詳細はログを確認してください',
         statusSaved: 'ステータスを保存しました',
         typeSaved: '種類を保存しました',
         saveAndSendEmail: '保存してメールを送信',
@@ -85,4 +86,4 @@ export default {
         emailTemplateUpdateTicketPath: 'テンプレート: チケット更新',
         emailTemplateUpdateTicketPathDescription: 'Razor ビューのパス（例: /Views/Partials/uSupport/Emails/UpdateTicketEmail.cshtml）',
     },
-} satisfies UmbLocalizationDictionary;
+} satisfies typeof en;

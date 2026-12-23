@@ -127,9 +127,8 @@ namespace uSupport.Controllers
 			return Ok();
 		}
 
-		// ponytail: loads every ticket and filters in memory; add a WHERE TypeId query if ticket counts grow large
 		private IEnumerable<PreviewDeleteItemDto> GetDependentTicketItems(Guid id)
-			=> _uSupportTicketService.GetAll().Where(x => x.TypeId == id).ConvertToDeletePreviewDto();
+			=> _uSupportTicketService.GetByTypeId(id).ConvertToDeletePreviewDto();
 
 		private IActionResult? PropertyNameProblem(uSupportTicketType model)
 			=> model.DataTypeKey != null && string.IsNullOrWhiteSpace(model.PropertyName)

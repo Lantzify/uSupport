@@ -29,7 +29,6 @@ namespace uSupport.Constants
 		public static readonly Guid AnsweredTicketStatusGuid = new Guid("286b7497-bfef-449b-821f-cf6bd4bb35a3");
 		public static readonly Guid ResolvedTicketStatusGuid = new Guid("23289f79-9cc2-42a0-8f27-100e2c189268");
 
-		//Page size
 		public const int PageSize = 10;
 	}
 }

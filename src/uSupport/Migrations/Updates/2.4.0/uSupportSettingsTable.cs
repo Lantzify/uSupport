@@ -5,8 +5,8 @@ using static uSupport.Constants.uSupportConstants;
 
 namespace uSupport.Migrations.Updates._2._4._0
 {
-    public class uSupportSettingsTable : uSupportMigrationBase
-    {
+	public class uSupportSettingsTable : uSupportMigrationBase
+	{
 		private readonly IConfiguration _configuration;
 
 		public uSupportSettingsTable(IMigrationContext context, IConfiguration configuration) : base(context)

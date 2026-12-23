@@ -143,8 +143,7 @@ namespace uSupport.Controllers
 			}
 		}
 
-		// ponytail: loads every ticket and filters in memory; add a WHERE StatusId query if ticket counts grow large
 		private IEnumerable<PreviewDeleteItemDto> GetDependentTicketItems(Guid id)
-			=> _uSupportTicketService.GetAll().Where(x => x.StatusId == id).ConvertToDeletePreviewDto();
+			=> _uSupportTicketService.GetByStatusId(id).ConvertToDeletePreviewDto();
 	}
 }

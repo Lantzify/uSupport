@@ -11,7 +11,7 @@ const parse = (value?: string | null) => {
 	try {
 		return JSON.parse(value);
 	} catch {
-		// v13 values a v17 editor can't read are shown as stored
+		// Not JSON: show it as stored
 		return value;
 	}
 };

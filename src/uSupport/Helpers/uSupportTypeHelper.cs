@@ -9,7 +9,8 @@ namespace uSupport.Helpers
 	{
 		public static uSupportTicketSchema ConvertDtoToSchema(this uSupportTicket ticket)
 		{
-			return new uSupportTicketSchema() { 
+			return new uSupportTicketSchema()
+			{
 				AuthorId = ticket.AuthorId,
 				ExternalTicketId = ticket.ExternalTicketId,
 				LastUpdatedBy = ticket.LastUpdatedBy,
@@ -101,7 +102,7 @@ namespace uSupport.Helpers
 			var tickets = new List<PreviewDeleteItemDto>();
 			foreach (var item in ticket)
 				tickets.Add(item.ConvertToDeletePreviewDto());
-			
+
 			return tickets;
 		}
 	}

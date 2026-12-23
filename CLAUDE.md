@@ -41,7 +41,7 @@ Run from the repo root unless noted.
 | Unit tests | `dotnet test src/uSupport.Tests` |
 | Fix C# whitespace (tabs, PRs fail without it) | `dotnet format whitespace src/uSupport.slnx` |
 | E2E tests | `cd src/uSupport.E2E && npm ci && npx playwright test` (starts the site on 44318 if not running) |
-| Pack | `dotnet pack -c Release src/uSupport /p:Version=17.x.y` (output: `src/uSupport/build/Release`) |
+| Pack | `dotnet pack -c Release src/uSupport -p:Version=17.x.y` (output: `src/uSupport/build/Release`) |
 
 Demo site logins (unattended install, local only): admin `admin@admin.com` / `password123`; the E2E setup also creates editor `editor@editor.com` / `password123`.
 
